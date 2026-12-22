@@ -1,0 +1,35 @@
+Exemplo mínimo: uma personagem, uma legenda por fala, um som por entrada. Copie e troque.
+===TIMES===
+T = {}
+T["VIRA"] = W(1, 0) - 0.15
+T["FIM"] = W(2, 0) - 0.1
+===CSS===
+      #s1 .bg { background: #f4efe9; }
+===HTML===
+      <div class="scene clip" id="s1" data-start="0" data-duration="__TOTAL__" data-track-index="1"><div class="inner">
+        <div class="bg"></div>
+        <div id="palco" style="position: absolute; inset: 0"></div>
+      </div></div>
+      <div class="cap clip" id="k1" style="top: 300px" data-start="0" data-duration="__T_VIRA__" data-track-index="2"><span>sabe</span><span>aquela</span><span class="k">tarefa</span><span>que você</span><span>sempre deixa</span><span>pra depois?</span></div>
+      <div class="cap clip" id="k2" style="top: 300px" data-start="__T_VIRA__" data-duration="__TREST_VIRA__" data-track-index="2"><span>hoje</span><span>ela acaba</span><span class="k">em 1 minuto</span></div>
+      <div class="cap clip" id="k3" style="top: 300px" data-start="__T_FIM__" data-duration="__TREST_FIM__" data-track-index="3"><span class="k">olha só</span></div>
+===JS===
+      peep("#palco", "ela", "hero4-coffee", ["Tired", "SmileBig", "EyesClosed"], 190, 760, 700);
+      tl.fromTo("#ela", { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.4)" }, 0.05);
+      breathe("ela", 0.1, TOTAL);
+      caption("k1", 0, 0, 8, "curious");
+      capOut("k1", T.VIRA - 0.2);
+      face("ela", "SmileBig", T.VIRA);
+      blinks("ela", [T.VIRA + 1.1], "SmileBig");
+      caption("k2", 1, 0, 5, "excited");
+      capOut("k2", T.FIM - 0.2);
+      caption("k3", 2, 0, 1, "warm");
+      camera("#s1 .inner", 0, TOTAL, 1, 1.06);
+===SFX===
+CFG = {
+    "music": [("m1", 0, 0, TOTAL, 0.05, 1.2)],
+    "curve": [(0, -16), (T["VIRA"], -12), (TOTAL, -16)],
+    "duck_depth": [(0, 1), (TOTAL, 1)],
+    "hit_duck": [(T["VIRA"], -4)],
+    "sfx": [(K1 + "pop.mp3", 0.3, -10, {"trim": 0.5}), (K1 + "whoosh.mp3", T["VIRA"], -8)],
+}

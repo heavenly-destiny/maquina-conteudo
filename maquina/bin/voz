@@ -1,0 +1,3 @@
+#!/bin/bash
+# roda no Python da Forja (Mac e Windows/Git Bash)
+exec "${FORJA_PY:-$(command -v python3 || command -v python)}" "$(dirname "$0")/voz.py" "$@"
